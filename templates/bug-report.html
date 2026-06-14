@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <title>
+   Bug Report - NWA
+  </title>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <meta content="index,follow" name="robots"/>
+  <link href="{{ url_for('static', filename='css/Styles.css') }}" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&amp;family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+ </head>
+ <body class="gjs-t-body font-body cls-6ci29g">
+  <div class="page-wrapper">
+   <header class="header">
+    <div class="hero-background">
+     <img class="hero-image" src="{{ url_for('static', filename='images/dalaran.png') }}"/>
+     <div class="hero-overlay">
+     </div>
+    </div>
+    <div class="header-content">
+     <nav class="md:flex-nowrap navigation-bar">
+      <div class="brand-group">
+       <div class="brand-icon">
+        <img alt="NWA symbol" class="brand-symbol" src="https://api.iconify.design/lucide-shield.svg?color=%2377c7ff"/>
+       </div>
+       <div class="brand-text">
+        <span class="font-display brand-title">
+         Nagas with Attitude
+        </span>
+        <span class="brand-subtitle">
+         Server Hub
+        </span>
+       </div>
+      </div>
+      <div class="navigation-links">
+            <a class="nav-link navigation-link" href="/">
+                Home
+            </a>
+
+            {% if user_logged_in %}
+                <a class="nav-link navigation-link" href="/account/dashboard">
+                    {{ logged_in_username }}
+                </a>
+            {% else %}
+                <a class="nav-link navigation-link" href="/account">
+                    Login
+                </a>
+            {% endif %}
+
+            <a class="nav-link navigation-link" href="/server-info">
+                Server Info
+            </a>
+
+            <a class="nav-link navigation-link" href="/armory">
+                Armory
+            </a>
+
+            <a class="nav-link navigation-link" href="/bug-report">
+                Bug Report
+            </a>
+
+            <a class="nav-link navigation-link" href="/dev-notes">
+                Dev Notes
+            </a>
+        </div>
+     </nav>
+     <section class="hero-section" style="min-height:720px;">
+        <div style="
+            grid-column: span 12 / span 12;
+            display:grid;
+            grid-template-columns: minmax(0, 1fr) 520px;
+            gap:3rem;
+            align-items:start;
+            width:100%;
+        ">
+
+            <div>
+                <div class="hero-eyebrow">
+                    <span class="badge status-badge">
+                        Bug Reporting
+                    </span>
+                </div>
+
+                <div class="hero-heading-group" style="margin-top:1.5rem;">
+                    <div class="breadcrumb-trail" style="font-size:.875rem;color:#9eacba;">
+                        <a class="utility-link" href="/">Home</a>
+                        <span style="color:#7f90a0;">›</span>
+                        <span>Bug Report</span>
+                    </div>
+
+                    <h1 class="gjs-t-h1 font-display hero-title">
+                        Bug Report
+                    </h1>
+
+                    <p class="hero-description">
+                        Report broken quests, item issues, class bugs, crashes, exploits, and other realm problems.
+                    </p>
+                </div>
+
+                <div class="updates-grid" style="grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); margin-top:2rem;">
+
+                    <article class="card-hover update-card"
+                        style="
+                            display:flex;
+                            flex-direction:column;
+                            align-items:center;
+                            justify-content:center;
+                            text-align:center;
+                            min-height:180px;
+                        ">
+
+                        <img
+                            class="feature-icon"
+                            src="https://api.iconify.design/lucide-map-pinned.svg?color=%2377c7ff"
+                            style="width:40px;height:40px;margin-bottom:1rem;"
+                        />
+
+                        <h3 class="font-display update-title" style="margin:0;">
+                            Location Matters
+                        </h3>
+
+                        <p class="update-excerpt" style="margin-top:.75rem;">
+                            Include zone, quest name, NPC name, item name, spell name, or dungeon encounter when possible.
+                        </p>
+
+                    </article>
+
+                    <article class="card-hover update-card"
+                        style="
+                            display:flex;
+                            flex-direction:column;
+                            align-items:center;
+                            justify-content:center;
+                            text-align:center;
+                            min-height:180px;
+                        ">
+
+                        <img
+                            class="feature-icon"
+                            src="https://api.iconify.design/lucide-list-restart.svg?color=%23f0c36a"
+                            style="width:40px;height:40px;margin-bottom:1rem;"
+                        />
+
+                        <h3 class="font-display update-title" style="margin:0;">
+                            Steps to Reproduce
+                        </h3>
+
+                        <p class="update-excerpt" style="margin-top:.75rem;">
+                            Tell staff what you did, what happened, and what should have happened instead.
+                        </p>
+
+                    </article>
+
+                    <article class="card-hover update-card"
+                        style="
+                            display:flex;
+                            flex-direction:column;
+                            align-items:center;
+                            justify-content:center;
+                            text-align:center;
+                            min-height:180px;
+                        ">
+
+                        <img
+                            class="feature-icon"
+                            src="https://api.iconify.design/lucide-camera.svg?color=%2364d7a5"
+                            style="width:40px;height:40px;margin-bottom:1rem;"
+                        />
+
+                        <h3 class="font-display update-title" style="margin:0;">
+                            Screenshots Help
+                        </h3>
+
+                        <p class="update-excerpt" style="margin-top:.75rem;">
+                            Add a screenshot link, combat log, error text, or coordinates if you have them.
+                        </p>
+
+                    </article>
+
+                    <article class="card-hover update-card"
+                        style="
+                            display:flex;
+                            flex-direction:column;
+                            align-items:center;
+                            justify-content:center;
+                            text-align:center;
+                            min-height:180px;
+                        ">
+
+                        <img
+                            class="feature-icon"
+                            src="https://api.iconify.design/lucide-shield-alert.svg?color=%23b18cff"
+                            style="width:40px;height:40px;margin-bottom:1rem;"
+                        />
+
+                        <h3 class="font-display update-title" style="margin:0;">
+                            Exploit Reports
+                        </h3>
+
+                        <p class="update-excerpt" style="margin-top:.75rem;">
+                            Report exploits privately and avoid sharing abuse steps publicly.
+                        </p>
+
+                    </article>
+
+                </div>
+            </div>
+
+            <article class="card-hover update-card" style="width:100%;max-width:520px;">
+                <div class="update-meta">
+                    <span class="update-tag">Support Queue</span>
+                    <span class="update-date">Report Issue</span>
+                </div>
+
+                <h3 class="font-display update-title">
+                    Report a Bug
+                </h3>
+
+                {% if success_message %}
+                <div class="section-panel soft-ring" style="margin-bottom:1rem;padding:1rem;border-color:#64d7a5;">
+                    <strong>Success:</strong> {{ success_message }}
+                </div>
+                {% endif %}
+
+                {% if error_message %}
+                <div class="section-panel soft-ring" style="margin-bottom:1rem;padding:1rem;border-color:#c94f4f;">
+                    <strong>Error:</strong> {{ error_message }}
+                </div>
+                {% endif %}
+
+                <form method="post" action="/bug-report" class="signup-form" enctype="multipart/form-data">
+                    <div class="form-field-group">
+                        <label class="form-label" for="character">
+                            Character Name
+                        </label>
+                        <input class="input-dark form-input" id="character" name="character" placeholder="Your character name" required/>
+                    </div>
+
+                    <div class="form-field-group">
+                        <label class="form-label" for="category">
+                            Category
+                        </label>
+                        <select class="input-dark form-select" id="category" name="category" required>
+                            <option value="" selected disabled>Select Category</option>
+                            <option>Quest</option>
+                            <option>NPC / Creature</option>
+                            <option>Item</option>
+                            <option>Spell / Class</option>
+                            <option>Dungeon / Raid</option>
+                            <option>Website / Account</option>
+                            <option>Exploit</option>
+                        </select>
+                    </div>
+
+                    <div class="form-field-group">
+                        <label class="form-label" for="summary">
+                            Summary
+                        </label>
+                        <input class="input-dark form-input" id="summary" name="summary" placeholder="Short description" minlength="5" required/>
+                    </div>
+
+                    <div class="form-field-group">
+                        <label class="form-label" for="details">
+                            Details
+                        </label>
+                        <textarea class="input-dark form-input" id="details" name="details" rows="8" placeholder="What happened? What should have happened?" minlength="20" required></textarea>
+                    </div>
+                    <div class="form-field-group">
+                        <label class="form-label" for="screenshot">
+                            Screenshot Optional
+                        </label>
+
+                        <input
+                            class="input-dark form-input"
+                            id="screenshot"
+                            name="screenshot"
+                            type="file"
+                            accept="image/png,image/jpeg,image/gif,image/webp"
+                        />
+                    </div>
+                    <button class="gjs-t-button btn-glow submit-button" type="submit">
+                        Submit Bug Report
+                    </button>
+                </form>
+            </article>
+
+        </div>
+    </section>
+    </div>
+   </header>
+    <footer class="footer">
+    <div class="footer-content">
+     <div class="footer-brand-block">
+      <div class="footer-brand-group">
+       <div class="footer-brand-icon">
+        <img alt="Logo" class="footer-brand-symbol" src="https://api.iconify.design/lucide-shield.svg?color=%2377c7ff"/>
+       </div>
+       <div class="footer-brand-text">
+        <span class="font-display footer-title">
+         Nagas With Attitude
+        </span>
+        <span class="footer-subtitle">
+         Server Hub
+        </span>
+       </div>
+      </div>
+      <p class="footer-description">
+       A server hub for account creation, realm information, news, bug reporting, development notes, and a custom armory.
+      </p>
+     </div>
+     <div class="footer-links-block">
+      <div class="footer-column">
+       <h4 class="footer-heading">
+        Navigate
+       </h4>
+       <a class="footer-link" href="/">
+        Home
+       </a>
+       <a class="footer-link" href="/account">
+        Create Account
+       </a>
+       <a class="footer-link" href="/server-info">
+        Server Info
+       </a>
+       <a class="footer-link" href="/armory">
+        Armory
+       </a>
+      </div>
+      <div class="footer-column">
+       <h4 class="footer-heading">
+        Support
+       </h4>
+       <a class="footer-link" href="/bug-report">
+        Bug Report
+       </a>
+       <a class="footer-link" href="/server-info">
+        How to Connect
+       </a>
+       <a class="footer-link" href="/server-info">
+        Realm Rules
+       </a>
+      </div>
+      <div class="footer-column">
+       <h4 class="footer-heading">
+        Development
+       </h4>
+       <a class="footer-link" href="/dev-notes">
+        Dev Notes
+       </a>
+       <a class="footer-link" href="/#updates">
+        Updates
+       </a>
+       <a class="footer-link" href="/armory">
+        Guilds &amp; Characters
+       </a>
+      </div>
+     </div>
+    </div>
+    <div class="footer-bottom-bar">
+     <div class="footer-bottom-content">
+      <p>
+       © NWA Realms.
+      </p>
+      <p>
+       Straight outta Northrend.
+      </p>
+     </div>
+    </div>
+   </footer>
+  </div>
+ </body>
+</html>

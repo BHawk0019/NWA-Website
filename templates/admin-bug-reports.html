@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Bug Reports - NWA Admin</title>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <link href="{{ url_for('static', filename='css/Styles.css') }}" rel="stylesheet"/>
+</head>
+
+<body class="gjs-t-body font-body cls-6ci29g">
+    <main class="main-content">
+        <section class="section-panel soft-ring" style="max-width:1100px;margin:4rem auto;padding:2rem;">
+
+            <div class="section-header">
+                <div class="section-title-group">
+                    <span class="section-eyebrow">Admin Dashboard</span>
+                    <h1 class="font-display section-title">Bug Reports</h1>
+                    <p class="section-description">
+                        Review submitted bug reports, update their status, or delete resolved/duplicate reports.
+                    </p>
+                </div>
+
+                <a class="outline-hover archive-link" href="/admin">
+                    Back to Dashboard
+                </a>
+            </div>
+
+            <div class="icy-line section-divider"></div>
+
+            {% if reports %}
+                <div class="updates-grid" style="grid-template-columns:1fr;">
+                    {% for report in reports %}
+                        <article class="card-hover update-card">
+
+                            <div class="update-meta">
+                                <span class="update-tag">
+                                    {{ report.category }}
+                                </span>
+
+                                <span class="update-date">
+                                    {{ report.date }}
+                                </span>
+                            </div>
+
+                            <h3 class="font-display update-title">
+                                {{ report.summary }}
+                            </h3>
+
+                            <p class="update-excerpt">
+                                <strong>Character:</strong> {{ report.character }}
+                            </p>
+
+                            <p class="update-excerpt">
+                                <strong>Status:</strong> {{ report.status }}
+                            </p>
+
+                            <p class="update-excerpt">
+                                {{ report.details }}
+                            </p>
+                            {% if report.get("screenshot") %}
+                                <div style="margin-top:1rem;">
+                                    <a class="utility-link" href="{{ report.get('screenshot') }}" target="_blank">
+                                        View Screenshot
+                                    </a>
+
+                                    <img
+                                        src="{{ report.get('screenshot') }}"
+                                        alt="Bug report screenshot"
+                                        style="
+                                            display:block;
+                                            max-width:320px;
+                                            width:100%;
+                                            max-height:220px;
+                                            object-fit:cover;
+                                            margin-top:.75rem;
+                                            border-radius:12px;
+                                            border:1px solid rgba(119,199,255,.22);
+                                        "
+                                    />
+                                </div>
+                            {% endif %}
+                            <div style="display:flex;gap:.75rem;flex-wrap:wrap;margin-top:1.25rem;">
+
+                                <form method="post" action="/admin/bug-reports/status/{{ loop.index0 }}">
+                                    <input type="hidden" name="status" value="Open">
+                                    <button class="outline-hover archive-link" type="submit">
+                                        Open
+                                    </button>
+                                </form>
+
+                                <form method="post" action="/admin/bug-reports/status/{{ loop.index0 }}">
+                                    <input type="hidden" name="status" value="In Progress">
+                                    <button class="outline-hover archive-link" type="submit">
+                                        In Progress
+                                    </button>
+                                </form>
+
+                                <form method="post" action="/admin/bug-reports/status/{{ loop.index0 }}">
+                                    <input type="hidden" name="status" value="Resolved">
+                                    <button class="outline-hover archive-link" type="submit">
+                                        Resolved
+                                    </button>
+                                </form>
+
+                                <form method="post" action="/admin/bug-reports/delete/{{ loop.index0 }}">
+                                    <button
+                                        type="submit"
+                                        onclick="return confirm('Delete this bug report?');"
+                                        style="
+                                            padding:.6rem 1rem;
+                                            border:1px solid rgba(255,120,120,.45);
+                                            border-radius:999px;
+                                            background:rgba(160,40,40,.22);
+                                            color:#ffd6d6;
+                                            cursor:pointer;
+                                            font-weight:700;
+                                        "
+                                    >
+                                        Delete
+                                    </button>
+                                </form>
+
+                            </div>
+
+                        </article>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <article class="card-hover update-card">
+                    <h3 class="font-display update-title">No bug reports yet.</h3>
+                    <p class="update-excerpt">
+                        Submitted reports will appear here.
+                    </p>
+                </article>
+            {% endif %}
+
+        </section>
+    </main>
+</body>
+</html>

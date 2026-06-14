@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <title>
+   Account Dashboard - NWA
+  </title>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link href="{{ url_for('static', filename='css/Styles.css') }}" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&amp;family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+  <body class="gjs-t-body font-body cls-6ci29g">
+  <div class="page-wrapper">
+
+   <header class="header">
+    <div class="hero-background">
+     <img class="hero-image" src="{{ url_for('static', filename='images/northrend.png') }}"/>
+     <div class="hero-overlay">
+     </div>
+    </div>
+
+    <div class="header-content">
+     <nav class="md:flex-nowrap navigation-bar">
+      <div class="brand-group">
+       <div class="brand-icon">
+        <img alt="NWA symbol" class="brand-symbol" src="https://api.iconify.design/lucide-shield.svg?color=%2377c7ff"/>
+       </div>
+
+       <div class="brand-text">
+        <span class="font-display brand-title">
+         Nagas with Attitude
+        </span>
+        <span class="brand-subtitle">
+         Server Hub
+        </span>
+       </div>
+      </div>
+
+      <div class="navigation-links">
+        <a class="nav-link navigation-link" href="/">
+            Home
+        </a>
+
+        {% if user_logged_in %}
+            <a class="nav-link navigation-link" href="/account/dashboard">
+                {{ logged_in_username }}
+            </a>
+        {% else %}
+            <a class="nav-link navigation-link" href="/account">
+                Login
+            </a>
+        {% endif %}
+
+        <a class="nav-link navigation-link" href="/server-info">
+            Server Info
+        </a>
+
+        <a class="nav-link navigation-link" href="/armory">
+            Armory
+        </a>
+
+        <a class="nav-link navigation-link" href="/bug-report">
+            Bug Report
+        </a>
+
+        <a class="nav-link navigation-link" href="/dev-notes">
+            Dev Notes
+        </a>
+    </div>
+     </nav>
+
+     <section class="hero-section" style="min-height:620px;">
+
+            <div class="hero-copy" style="grid-column: span 12 / span 12;">
+
+                <div class="hero-eyebrow">
+                    <span class="badge status-badge">
+                        Account Dashboard
+                    </span>
+                </div>
+
+                <div class="hero-heading-group">
+                    <div class="breadcrumb-trail" style="font-size:.875rem;color:#9eacba;">
+                        <a class="utility-link" href="/">
+                            Home
+                        </a>
+                        <span style="color:#7f90a0;">
+                            ›
+                        </span>
+                        <span>
+                            Dashboard
+                        </span>
+                    </div>
+
+                    <h1 class="gjs-t-h1 font-display hero-title">
+                        Welcome, {{ username }}
+                    </h1>
+
+                    <p class="hero-description">
+                        Manage your realm account, support tools, and future character features from one place.
+                    </p>
+                </div>
+                <div class="section-title-group">
+                    <p class="section-description">
+                        Status:
+                        {% if account_locked %}
+                            <span style="color:#d66a6a;">Banned</span>
+                        {% else %}
+                            <span style="color:#64d7a5;">Active</span>
+                        {% endif %}
+                    </p>
+                    <p class="section-description">
+                        Email:
+                        {% if account_info.email %}
+                            <span style="color:#64d7a5;font-weight:700;">Connected</span>
+                        {% else %}
+                            <span style="color:#d2b778;font-weight:700;">Not Connected</span>
+                        {% endif %}
+                    </p>    
+
+                    {% if error_message %}
+                    <div class="section-panel soft-ring" style="margin-top:1rem;margin-bottom:1rem;padding:1rem;border-color:#c94f4f;">
+                        <strong>Error:</strong> {{ error_message }}
+                    </div>
+                    {% endif %}
+                    
+                    <form action="/account/update-email" method="post" class="signup-form" style="max-width:420px;margin-top:1rem;">
+                        <div class="form-field-group">
+                            <label class="form-label" for="email">
+                                Add / Update Recovery Email
+                            </label>
+
+                            <input
+                                class="input-dark form-input"
+                                id="email"
+                                name="email"
+                                type="email"
+                                placeholder="name@example.com"
+                                value="{{ account_info.email }}"
+                                required
+                            />
+                        </div>
+
+                        <button class="gjs-t-button btn-glow submit-button" type="submit">
+                            Save Email
+                        </button>
+                    </form>
+                </div>
+                <div class="updates-grid" style="grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); margin-top:2rem;">
+
+                    <article class="card-hover update-card">
+                        <div class="update-meta">
+                            <span class="update-tag">
+                                Characters
+                            </span>
+                            <span class="update-date">
+                                {{ characters|length }} Found
+                            </span>
+                        </div>
+
+                        <h3 class="font-display update-title">
+                            Character List
+                        </h3>
+
+                        {% if characters %}
+                            <div class="update-list">
+                                {% for character in characters %}
+                                    <div class="update-point">
+                                        <span>
+                                            {{ character.name }} — Level {{ character.level }}
+                                        </span>
+                                    </div>
+                                {% endfor %}
+                            </div>
+                        {% else %}
+                            <p class="update-excerpt">
+                                No characters found on this account yet.
+                            </p>
+                        {% endif %}
+                    </article>
+
+                    <article class="card-hover update-card">
+                        <div class="update-meta">
+                            <span class="update-tag">
+                                Security
+                            </span>
+                            <span class="update-date">
+                                
+                            </span>
+                        </div>
+
+                        <h3 class="font-display update-title">
+                            Account Services
+                        </h3>
+
+                        <a class="update-link" href="/account/change-password">
+                            Change password →
+                        </a>
+                    </article>
+
+                </div>
+
+                <div style="margin-top:2rem;">
+                    <a class="outline-hover archive-link" href="/account/logout">
+                        Logout
+                    </a>
+                </div>
+
+            </div>
+
+        </section>
+    </div>
+   </header>
+
+   <footer class="footer">
+    <div class="footer-content">
+     <div class="footer-brand-block">
+      <div class="footer-brand-group">
+       <div class="footer-brand-icon">
+        <img alt="Logo" class="footer-brand-symbol" src="https://api.iconify.design/lucide-shield.svg?color=%2377c7ff"/>
+       </div>
+       <div class="footer-brand-text">
+        <span class="font-display footer-title">
+         Nagas With Attitude
+        </span>
+        <span class="footer-subtitle">
+         Server Hub
+        </span>
+       </div>
+      </div>
+      <p class="footer-description">
+       A server hub for account creation, realm information, news, bug reporting, development notes, and a custom armory.
+      </p>
+     </div>
+
+     <div class="footer-links-block">
+      <div class="footer-column">
+       <h4 class="footer-heading">
+        Navigate
+       </h4>
+       <a class="footer-link" href="/">
+        Home
+       </a>
+       <a class="footer-link" href="/account/dashboard">
+        Dashboard
+       </a>
+       <a class="footer-link" href="/server-info">
+        Server Info
+       </a>
+       <a class="footer-link" href="/armory">
+        Armory
+       </a>
+      </div>
+
+      <div class="footer-column">
+       <h4 class="footer-heading">
+        Support
+       </h4>
+       <a class="footer-link" href="/bug-report">
+        Bug Report
+       </a>
+       <a class="footer-link" href="/server-info">
+        How to Connect
+       </a>
+       <a class="footer-link" href="/server-info">
+        Realm Rules
+       </a>
+      </div>
+
+      <div class="footer-column">
+       <h4 class="footer-heading">
+        Account
+       </h4>
+       <a class="footer-link" href="/account/logout">
+        Logout
+       </a>
+       <a class="footer-link" href="/dev-notes">
+        Dev Notes
+       </a>
+       <a class="footer-link" href="/#updates">
+        Updates
+       </a>
+      </div>
+     </div>
+    </div>
+
+    <div class="footer-bottom-bar">
+     <div class="footer-bottom-content">
+      <p>
+       © NWA Realms.
+      </p>
+      <p>
+       Straight outta Northrend.
+      </p>
+     </div>
+    </div>
+   </footer>
+
+  </div>
+ </body>
+</html>

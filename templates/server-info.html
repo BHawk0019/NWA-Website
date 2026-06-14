@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <title>
+   Server Info - NWA
+  </title>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <meta content="index,follow" name="robots"/>
+  <link href="{{ url_for('static', filename='css/Styles.css') }}" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&amp;family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+ </head>
+ <body class="gjs-t-body font-body cls-6ci29g">
+  <div class="page-wrapper">
+   <header class="header">
+    <div class="hero-background">
+     <img class="hero-image" src="{{ url_for('static', filename='images/dalaran.png') }}"/>
+     <div class="hero-overlay">
+     </div>
+    </div>
+    <div class="header-content">
+     <nav class="md:flex-nowrap navigation-bar">
+      <div class="brand-group">
+       <div class="brand-icon">
+        <img alt="NWA symbol" class="brand-symbol" src="https://api.iconify.design/lucide-shield.svg?color=%2377c7ff"/>
+       </div>
+       <div class="brand-text">
+        <span class="font-display brand-title">
+         Nagas with Attitude
+        </span>
+        <span class="brand-subtitle">
+         Server Hub
+        </span>
+       </div>
+      </div>
+      <div class="navigation-links">
+            <a class="nav-link navigation-link" href="/">
+                Home
+            </a>
+
+            {% if user_logged_in %}
+                <a class="nav-link navigation-link" href="/account/dashboard">
+                    {{ logged_in_username }}
+                </a>
+            {% else %}
+                <a class="nav-link navigation-link" href="/account">
+                    Login
+                </a>
+            {% endif %}
+
+            <a class="nav-link navigation-link" href="/server-info">
+                Server Info
+            </a>
+
+            <a class="nav-link navigation-link" href="/armory">
+                Armory
+            </a>
+
+            <a class="nav-link navigation-link" href="/bug-report">
+                Bug Report
+            </a>
+
+            <a class="nav-link navigation-link" href="/dev-notes">
+                Dev Notes
+            </a>
+        </div>
+     </nav>
+     <section class="hero-section" style="min-height:700px;">
+      <div class="hero-copy">
+
+        <div class="hero-eyebrow">
+            <span class="badge status-badge">
+                Realm Details
+            </span>
+        </div>
+
+        <div class="hero-heading-group">
+            <div class="breadcrumb-trail">
+                ...
+            </div>
+
+            <h1 class="gjs-t-h1 font-display hero-title">
+                Server Information
+            </h1>
+
+            <p class="hero-description">
+                Everything you need to connect and play on NWA Realms.
+            </p>
+        </div>
+
+        <div class="features-grid" style="margin-top:2rem;">
+
+            <div class="feature-item">
+
+                <div class="feature-header">
+                    <img
+                        class="feature-icon"
+                        src="https://api.iconify.design/lucide-chart-column.svg?color=%2377c7ff"
+                    />
+
+                    <h3 class="feature-title">
+                        Rates
+                    </h3>
+                </div>
+
+                <p class="feature-text">
+                    · XP: Variable 10x-1x<br>
+                    · Loot: No Greys, 3x<br>
+                    · Max Professions: 3<br>
+                    · Reputation: 10x<br>
+                    · Honor: 3x
+                </p>
+
+            </div>
+
+             <div class="feature-item">
+
+                <div class="feature-header">
+                    <img
+                        class="feature-icon"
+                        src="https://api.iconify.design/lucide-plug-zap.svg?color=%23f0c36a"
+                    />
+
+                    <h3 class="feature-title">
+                        Connection
+                    </h3>
+                </div>
+
+                <p class="feature-text">
+                    set realmlist play.nwarealms.com
+                </p>
+
+            </div>
+
+            <div class="feature-item">
+
+                <div class="feature-header">
+                    <img
+                        class="feature-icon"
+                        src="https://api.iconify.design/lucide-map.svg?color=%23b18cff"
+                    />
+
+                    <h3 class="feature-title">
+                        Content
+                    </h3>
+                </div>
+
+                <p class="feature-text">
+                    WotLK 3.3.5a, PvE/PvP-friendly progression.
+                </p>
+
+            </div>
+
+             <div class="feature-item">
+
+                <div class="feature-header">
+                    <img
+                        class="feature-icon"
+                        src="https://api.iconify.design/lucide-wand-sparkles.svg?color=%2364d7a5"
+                    />
+
+                    <h3 class="feature-title">
+                        Quality of Life
+                    </h3>
+                </div>
+
+                <p class="feature-text">
+                    · Start at Level 55<br>
+                    · Profession Stacks to 200<br>
+                    · All Flight Paths Learned<br>
+                    · Gold 25x
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+      <div class="hero-sidebar">
+       <div class="glass soft-ring quick-access-panel">
+        <div class="panel-header">
+         <div class="panel-header-text">
+          <h2 class="font-display panel-title">
+           Realm Hub
+          </h2>
+          <p class="panel-subtitle">
+           Move between account tools, realm info, support, and development notes.
+          </p>
+         </div>
+         <span class="online-badge">
+          Online
+         </span>
+        </div>
+        <div class="icy-line panel-divider">
+        </div>
+        <div class="panel-list">
+         <a class="quick-access-item card-hover" href="/account">
+          <img alt="" class="item-icon" src="https://api.iconify.design/lucide-user-plus.svg?color=%2377c7ff"/>
+          <div class="item-copy">
+           <p class="item-title">
+            Create Account
+           </p>
+           <p class="item-text">
+            Register and prepare your client.
+           </p>
+          </div>
+         </a>
+         <a class="quick-access-item card-hover" href="/server-info">
+          <img alt="" class="item-icon" src="https://api.iconify.design/lucide-server.svg?color=%23f0c36a"/>
+          <div class="item-copy">
+           <p class="item-title">
+            Server Info
+           </p>
+           <p class="item-text">
+            Rates, rules, realm type, and connection details.
+           </p>
+          </div>
+         </a>
+         <a class="quick-access-item card-hover" href="/armory">
+          <img alt="" class="item-icon" src="https://api.iconify.design/lucide-shield-half.svg?color=%23b18cff"/>
+          <div class="item-copy">
+           <p class="item-title">
+            Armory
+           </p>
+           <p class="item-text">
+            Search heroes, guilds, and progression.
+           </p>
+          </div>
+         </a>
+         <a class="quick-access-item card-hover" href="/bug-report">
+          <img alt="" class="item-icon" src="https://api.iconify.design/lucide-bug.svg?color=%2364d7a5"/>
+          <div class="item-copy">
+           <p class="item-title">
+            Bug Report
+           </p>
+           <p class="item-text">
+            Report broken quests, items, spells, or crashes.
+           </p>
+          </div>
+         </a>
+         <a class="quick-access-item card-hover" href="/dev-notes">
+          <img alt="" class="item-icon" src="https://api.iconify.design/lucide-scroll-text.svg?color=%23f0c36a"/>
+          <div class="item-copy">
+           <p class="item-title">
+            Dev Notes
+           </p>
+           <p class="item-text">
+            Read fixes, changes, and upcoming work.
+           </p>
+          </div>
+         </a>
+        </div>
+       </div>
+      </div>
+     </section>
+    </div>
+   </header>
+   <main class="main-content">
+    
+    <section class="section-panel soft-ring updates-section">
+     <div class="section-title-group">
+      <span class="section-eyebrow">
+       How to Connect
+      </span>
+      <h2 class="gjs-t-h2 font-display section-title">
+       Basic player setup steps.
+      </h2>
+     </div>
+     <div class="icy-line section-divider">
+     </div>
+     <div class="updates-grid">
+      <a href="/downloads/NWA%20Client.zip"
+        class="update-card"
+        style="
+                display:flex;
+                flex-direction:column;
+                align-items:center;
+                justify-content:center;
+                text-align:center;
+                text-decoration:none;
+                color:inherit;
+                min-height:180px;
+        ">
+
+            <img
+                class="feature-icon"
+                src="https://api.iconify.design/lucide-download.svg?color=%2377c7ff"
+                style="width:40px;height:40px;margin-bottom:1rem;"
+            />
+
+            <h3 class="font-display update-title" style="margin:0;">
+                Install Client
+            </h3>
+
+            <p class="update-excerpt" style="margin-top:.75rem;">
+                Download the NWA Realms Wrath of the Lich King 3.3.5a client.
+            </p>
+
+        </a>
+    <article class="update-card"
+        style="
+            display:flex;
+            flex-direction:column;
+            align-items:center;
+            justify-content:center;
+            text-align:center;
+            min-height:180px;
+        ">
+
+        <img
+            class="feature-icon"
+            src="https://api.iconify.design/lucide-package-open.svg?color=%23f0c36a"
+            style="width:40px;height:40px;margin-bottom:1rem;"
+        />
+
+        <h3 class="font-display update-title" style="margin:0;">
+            Extract
+        </h3>
+
+        <p class="update-excerpt" style="margin-top:.75rem;">
+            Extract your client to your Desktop.
+        </p>
+
+    </article>
+    <article class="update-card"
+        style="
+            display:flex;
+            flex-direction:column;
+            align-items:center;
+            justify-content:center;
+            text-align:center;
+            min-height:180px;
+        ">
+
+        <img
+            class="feature-icon"
+            src="https://api.iconify.design/lucide-gamepad-2.svg?color=%2364d7a5"
+            style="width:40px;height:40px;margin-bottom:1rem;"
+        />
+
+        <h3 class="font-display update-title" style="margin:0;">
+            Play
+        </h3>
+
+        <p class="update-excerpt" style="margin-top:.75rem;">
+            Create an account and enter the game using your credentials.
+        </p>
+
+    </article>
+     </div>
+    </section>
+   </main>
+   <footer class="footer">
+    <div class="footer-content">
+     <div class="footer-brand-block">
+      <div class="footer-brand-group">
+       <div class="footer-brand-icon">
+        <img alt="Logo" class="footer-brand-symbol" src="https://api.iconify.design/lucide-shield.svg?color=%2377c7ff"/>
+       </div>
+       <div class="footer-brand-text">
+        <span class="font-display footer-title">
+         Nagas With Attitude
+        </span>
+        <span class="footer-subtitle">
+         Server Hub
+        </span>
+       </div>
+      </div>
+      <p class="footer-description">
+       A server hub for account creation, realm information, news, bug reporting, development notes, and a custom armory.
+      </p>
+     </div>
+     <div class="footer-links-block">
+      <div class="footer-column">
+       <h4 class="footer-heading">
+        Navigate
+       </h4>
+       <a class="footer-link" href="/">
+        Home
+       </a>
+       <a class="footer-link" href="/account">
+        Create Account
+       </a>
+       <a class="footer-link" href="/server-info">
+        Server Info
+       </a>
+       <a class="footer-link" href="/armory">
+        Armory
+       </a>
+      </div>
+      <div class="footer-column">
+       <h4 class="footer-heading">
+        Support
+       </h4>
+       <a class="footer-link" href="/bug-report">
+        Bug Report
+       </a>
+       <a class="footer-link" href="/server-info">
+        How to Connect
+       </a>
+       <a class="footer-link" href="/server-info">
+        Realm Rules
+       </a>
+      </div>
+      <div class="footer-column">
+       <h4 class="footer-heading">
+        Development
+       </h4>
+       <a class="footer-link" href="/dev-notes">
+        Dev Notes
+       </a>
+       <a class="footer-link" href="/#updates">
+        Updates
+       </a>
+       <a class="footer-link" href="/armory">
+        Guilds &amp; Characters
+       </a>
+      </div>
+     </div>
+    </div>
+    <div class="footer-bottom-bar">
+     <div class="footer-bottom-content">
+      <p>
+       © NWA Realms.
+      </p>
+      <p>
+       Straight outta Northrend.
+      </p>
+     </div>
+    </div>
+   </footer>
+  </div>
+ </body>
+</html>

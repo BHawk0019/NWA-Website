@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <title>
+   NWA - Home
+  </title>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <meta content="index,follow" name="robots"/>
+  <link href="{{ url_for('static', filename='css/Styles.css') }}" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&amp;family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+
+  <style>
+   .subtle-admin-link {
+    opacity: .55;
+   }
+
+   .subtle-admin-link:hover,
+   .subtle-admin-link:focus {
+    opacity: 1;
+   }
+  </style>
+ </head>
+ <body class="gjs-t-body font-body cls-6ci29g">
+  <!--
+   Backend-ready admin entry:
+   - Public users can ignore the small Staff link in the footer.
+   - Flask route target: /admin/login
+   - After login, redirect admins to /admin or /admin/dev-notes.
+   - Keep admin tools outside the main navigation so normal players only see public pages.
+  -->
+  <div class="page-wrapper">
+   <header class="header">
+    <div class="hero-background">
+     <img class="hero-image" src="{{ url_for('static', filename='images/northrend.png') }}"/>
+     <div class="hero-overlay">
+     </div>
+    </div>
+    <div class="header-content">
+     <nav class="md:flex-nowrap navigation-bar">
+      <div class="brand-group">
+       <div class="brand-icon">
+        <img alt="NWA symbol" class="brand-symbol" src="https://api.iconify.design/lucide-shield.svg?color=%2377c7ff"/>
+       </div>
+       <div class="brand-text">
+        <span class="font-display brand-title">
+         Nagas with Attitude
+        </span>
+        <span class="brand-subtitle">
+         Server Hub
+        </span>
+       </div>
+      </div>
+      <div class="navigation-links">
+            <a class="nav-link navigation-link" href="/">
+                Home
+            </a>
+
+            {% if user_logged_in %}
+                <a class="nav-link navigation-link" href="/account/dashboard">
+                    {{ logged_in_username }}
+                </a>
+            {% else %}
+                <a class="nav-link navigation-link" href="/account">
+                    Login
+                </a>
+            {% endif %}
+
+            <a class="nav-link navigation-link" href="/server-info">
+                Server Info
+            </a>
+
+            <a class="nav-link navigation-link" href="/armory">
+                Armory
+            </a>
+
+            <a class="nav-link navigation-link" href="/bug-report">
+                Bug Report
+            </a>
+
+            <a class="nav-link navigation-link" href="/dev-notes">
+                Dev Notes
+            </a>
+        </div>
+     </nav>
+     <section class="hero-section" style="min-height:420px;">
+      <div class="hero-copy">
+       <div class="hero-eyebrow">
+        <span class="badge status-badge">
+         Straight From the Underground
+        </span>
+       </div>
+       <div class="hero-heading-group">
+        <div class="breadcrumb-trail" style="font-size:.875rem;color:#9eacba;">
+         <span>
+          Home
+         </span>
+        </div>
+        <h1 class="gjs-t-h1 font-display hero-title">
+         NWA Realm Hub
+        </h1>
+        <p class="hero-description">
+         Create your account, check server details, browse the armory, report bugs, and follow development notes from one command center.
+        </p>
+       </div>
+      </div>
+      <div class="hero-sidebar">
+       <div class="glass soft-ring quick-access-panel">
+        <div class="panel-header">
+         <div class="panel-header-text">
+          <h2 class="font-display panel-title">
+           Realm Hub
+          </h2>
+          <p class="panel-subtitle">
+           Move between account tools, realm info, support, and development notes.
+          </p>
+         </div>
+         <span class="online-badge">
+          Online
+         </span>
+        </div>
+        <div class="icy-line panel-divider">
+        </div>
+        <div class="panel-list">
+         <a class="quick-access-item card-hover" href="/account">
+          <img alt="" class="item-icon" src="https://api.iconify.design/lucide-user-plus.svg?color=%2377c7ff"/>
+          <div class="item-copy">
+           <p class="item-title">
+            Create Account
+           </p>
+           <p class="item-text">
+            Register and prepare your client.
+           </p>
+          </div>
+         </a>
+         <a class="quick-access-item card-hover" href="/server-info">
+          <img alt="" class="item-icon" src="https://api.iconify.design/lucide-server.svg?color=%23f0c36a"/>
+          <div class="item-copy">
+           <p class="item-title">
+            Server Info
+           </p>
+           <p class="item-text">
+            Rates, rules, realm type, and connection details.
+           </p>
+          </div>
+         </a>
+         <a class="quick-access-item card-hover" href="/armory">
+          <img alt="" class="item-icon" src="https://api.iconify.design/lucide-shield-half.svg?color=%23b18cff"/>
+          <div class="item-copy">
+           <p class="item-title">
+            Armory
+           </p>
+           <p class="item-text">
+            Search heroes, guilds, and progression.
+           </p>
+          </div>
+         </a>
+         <a class="quick-access-item card-hover" href="/bug-report">
+          <img alt="" class="item-icon" src="https://api.iconify.design/lucide-bug.svg?color=%2364d7a5"/>
+          <div class="item-copy">
+           <p class="item-title">
+            Bug Report
+           </p>
+           <p class="item-text">
+            Report broken quests, items, spells, or crashes.
+           </p>
+          </div>
+         </a>
+         <a class="quick-access-item card-hover" href="/dev-notes">
+          <img alt="" class="item-icon" src="https://api.iconify.design/lucide-scroll-text.svg?color=%23f0c36a"/>
+          <div class="item-copy">
+           <p class="item-title">
+            Dev Notes
+           </p>
+           <p class="item-text">
+            Read fixes, changes, and upcoming work.
+           </p>
+          </div>
+         </a>
+        </div>
+       </div>
+      </div>
+     </section>
+    </div>
+   </header>
+
+   <footer class="footer">
+    <div class="footer-content">
+     <div class="footer-brand-block">
+      <div class="footer-brand-group">
+       <div class="footer-brand-icon">
+        <img alt="Logo" class="footer-brand-symbol" src="https://api.iconify.design/lucide-shield.svg?color=%2377c7ff"/>
+       </div>
+       <div class="footer-brand-text">
+        <span class="font-display footer-title">
+         Nagas With Attitude
+        </span>
+        <span class="footer-subtitle">
+         Server Hub
+        </span>
+       </div>
+      </div>
+      <p class="footer-description">
+       A server hub for account creation, realm information, news, bug reporting, development notes, and a custom armory.
+      </p>
+     </div>
+     <div class="footer-links-block">
+      <div class="footer-column">
+       <h4 class="footer-heading">
+        Navigate
+       </h4>
+       <a class="footer-link" href="/">
+        Home
+       </a>
+       <a class="footer-link" href="/account">
+        Create Account
+       </a>
+       <a class="footer-link" href="/server-info">
+        Server Info
+       </a>
+       <a class="footer-link" href="/armory">
+        Armory
+       </a>
+      </div>
+      <div class="footer-column">
+       <h4 class="footer-heading">
+        Support
+       </h4>
+       <a class="footer-link" href="/bug-report">
+        Bug Report
+       </a>
+       <a class="footer-link" href="/server-info">
+        How to Connect
+       </a>
+       <a class="footer-link" href="/server-info">
+        Realm Rules
+       </a>
+      </div>
+      <div class="footer-column">
+       <h4 class="footer-heading">
+        Development
+       </h4>
+       <a class="footer-link" href="/dev-notes.html">
+        Dev Notes
+       </a>
+       <a class="footer-link" href="/#updates">
+        Updates
+       </a>
+       <a class="footer-link subtle-admin-link" href="/admin/login" title="Staff access">
+        Staff
+       </a>
+       <a class="footer-link" href="/armory">
+        Guilds &amp; Characters
+       </a>
+      </div>
+     </div>
+    </div>
+    <div class="footer-bottom-bar">
+     <div class="footer-bottom-content">
+      <p>
+       © NWA Realms.
+      </p>
+      <p>
+       Straight outta Northrend.
+      </p>
+     </div>
+    </div>
+   </footer>
+  </div>
+ </body>
+</html>
